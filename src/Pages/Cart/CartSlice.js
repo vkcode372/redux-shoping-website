@@ -29,6 +29,13 @@ export const CartSlice=createSlice({
  name:"cart",
  initialState,
  reducers:{
+     clearCart:(state)=>{
+          state.cart=[];
+          state.totalPrice=0;
+          state.totalQuantity=0;
+          state.CartSuccessMsg=false;
+          setLocalItem(state.cart,state.totalPrice,state.totalQuantity);
+     },
      addTocart:(state,action)=>{
          let find=state.cart.findIndex((item)=>item.id===action.payload.id);
        
@@ -87,7 +94,7 @@ export const CartSlice=createSlice({
 
 })
 
-export const {addTocart,removeItem,incrementByValue, decreseByValue,cartSeccessMsgoff, cartSeccessMsgon}=CartSlice.actions;
+export const {clearCart,addTocart,removeItem,incrementByValue, decreseByValue,cartSeccessMsgoff, cartSeccessMsgon}=CartSlice.actions;
 
 export default CartSlice.reducer;
 

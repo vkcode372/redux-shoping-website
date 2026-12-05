@@ -7,6 +7,7 @@ import Header from '../Component/Header/Header'
 import Prductpage from '../Pages/PrductPage/Prductpage'
 import SingleProductDetails from '../Pages/SingleProdutDetails/SingleProductDetails'
 import { Cart } from '../Pages/Cart/Cart'
+import Checkout from '../Pages/Checkout/Checkout'
 import PageNotFound from '../Pages/404Page/PageNotFound'
 import SearchComponent from '../Component/SearchComponent/SearchComponent'
 import Footer from '../Component/Footer/Footer'
@@ -24,6 +25,7 @@ const RouteConfig = () => {
           <Route path='/products/:catname' element={<Prductpage></Prductpage>}></Route>
           <Route path='/product/:id' element={<SingleProductDetails></SingleProductDetails>}></Route>
           <Route path='/cart' element={<Cart></Cart>}></Route>
+          <Route path='/checkout' element={<Checkout></Checkout>}></Route>
           <Route path='/search/:searchTerm' element={<SearchComponent></SearchComponent>}></Route>
           <Route path='/login' element={<Login></Login>}></Route>
           <Route path='/user' element={<User></User>}></Route>

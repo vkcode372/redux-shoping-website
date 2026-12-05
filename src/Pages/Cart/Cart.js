@@ -136,9 +136,9 @@ export const Cart = () => {
               </li>
             </ul>
 
-            <button type="button" className="btn btn-primary btn-lg btn-block">
-              Go to checkout
-            </button>
+            <Link to="/checkout" className="btn btn-primary btn-lg w-100">
+              Proceed to checkout
+            </Link>
           </div>
         </div>
       </div>

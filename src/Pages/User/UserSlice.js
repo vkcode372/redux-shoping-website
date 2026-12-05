@@ -3,8 +3,9 @@ import { BASE_URL } from "../../CommonUtils/apiurl";
 import {STATUS} from "../../CommonUtils/status";
 const user=localStorage.getItem("user");
 const initialState={
-     UserDetails:user?JSON.parse(user):[],
+     UserDetails:user?JSON.parse(user):null,
      UserDetailsStatus:'',
+     UserDetailsError:null,
 }
 
 const userSlice=createSlice({
@@ -12,9 +13,13 @@ const userSlice=createSlice({
     initialState,
     reducers:{
         clearUser:(state)=>{
-            console.log(state)
-           state.UserDetails=[];
+           state.UserDetails=null;
+           state.UserDetailsStatus='';
+           state.UserDetailsError=null;
            localStorage.removeItem("user");
+           localStorage.removeItem("accessToken");
+           localStorage.removeItem("refreshToken");
+           localStorage.removeItem("token");
        }
 
     },
@@ -23,19 +28,23 @@ const userSlice=createSlice({
        builder
        .addCase(fetchUserDetails.pending,(state)=>{
         state.UserDetailsStatus=STATUS.LOADING
+        state.UserDetailsError=null;
        })
        .addCase(fetchUserDetails.fulfilled,(state,action)=>{
         state.UserDetails=action.payload;
         state.UserDetailsStatus=STATUS.SUCCEEDED;
+        state.UserDetailsError=null;
+        localStorage.setItem("user",JSON.stringify(action.payload));
        })
-       .addCase(fetchUserDetails.rejected,(state)=>{
-        state.UserDetailsStatus=STATUS.FAILD
+       .addCase(fetchUserDetails.rejected,(state,action)=>{
+        state.UserDetailsStatus=STATUS.FAILED
+        state.UserDetailsError=action.payload || action.error.message || 'Unable to log in. Please try again.';
        });
     }  
 })
 
 
-export const fetchUserDetails=createAsyncThunk('user/login',async (userDetails)=>{
+export const fetchUserDetails=createAsyncThunk('user/login',async (userDetails,{rejectWithValue})=>{
     const response= await fetch(`${BASE_URL}/auth/login`,{
         method:"POST",
         headers:{
@@ -44,8 +53,8 @@ export const fetchUserDetails=createAsyncThunk('user/login',async (userDetails)=
         body:JSON.stringify(userDetails)
     });
     const data= await response.json();
-    if(data && data.message &&  data.message === 'Invalid credentials'){
-        alert('You have enter wrong details',data.message)
+    if(!response.ok || !data.id){
+        return rejectWithValue(data.message || 'Unable to log in. Check your username and password.');
     }
 
     return data;

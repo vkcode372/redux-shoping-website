@@ -2,11 +2,14 @@ import React, { useState } from 'react'
 import { Container, Navbar,Nav,Form,Button,NavDropdown} from 'react-bootstrap'
 import { Link ,useNavigate} from 'react-router-dom'
 import  "./Header.css"
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { clearUser } from '../../Pages/User/UserSlice'
 
 
 const Header = () => {
   const cart=useSelector((state)=>state.Cart.cart);
+  const userData=useSelector((state)=>state.user.UserDetails);
+  const dispatch=useDispatch();
   const navigater=useNavigate();
   const categories=useSelector((state)=>state.category.categories)
 
@@ -16,10 +19,14 @@ const Header = () => {
     e.preventDefault();
     if(searchTerms!==""){
       setsearchTerms("");
-    navigater(`/search/${searchTerms.trim()}`)
+      navigater(`/search/${searchTerms.trim()}`)
     }else{
       alert("Please Enter Product name")
     }
+  }
+  const handleLogout=()=>{
+    dispatch(clearUser());
+    navigater('/login');
   }
   return (
  <>
@@ -63,7 +70,14 @@ const Header = () => {
             </Link>
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
-            <Link to="/login">Login</Link>
+            {userData?.id ? (
+              <>
+                <Link to="/user">Profile</Link>
+                <button type="button" className="nav-auth-button" onClick={handleLogout}>Logout</button>
+              </>
+            ) : (
+              <Link to="/login">Login</Link>
+            )}
             </Nav>
         </Navbar.Collapse>
       </Container>

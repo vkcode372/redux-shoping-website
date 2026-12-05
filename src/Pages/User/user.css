@@ -1,10 +1,120 @@
-.user-gradient-custom {
-    /* fallback for old browsers */
-    background: #f6d365;
-    
-    /* Chrome 10-25, Safari 5.1-6 */
-    background: -webkit-linear-gradient(to right bottom, rgba(246, 211, 101, 1), rgba(253, 160, 133, 1));
-    
-    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-    background: linear-gradient(to right bottom, rgba(246, 211, 101, 1), rgba(253, 160, 133, 1))
-    }
+.profile-page {
+  min-height: 100%;
+  background: #f4f6fb;
+}
+
+.profile-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #e8ebf0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgba(35, 45, 70, 0.08);
+}
+
+.profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: linear-gradient(120deg, #303479, #5059ad);
+  color: #fff;
+}
+
+.profile-avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: 0 0 5.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #303479;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.profile-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-heading h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.profile-heading p:last-child {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.profile-eyebrow {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-logout {
+  flex: 0 0 auto;
+}
+
+.profile-content {
+  padding: 2rem;
+}
+
+.profile-detail {
+  display: flex;
+  min-height: 5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #edf0f4;
+  border-radius: 0.65rem;
+  background: #fbfcfe;
+}
+
+.profile-detail span {
+  color: #727b8a;
+  font-size: 0.82rem;
+}
+
+.profile-detail strong {
+  overflow-wrap: anywhere;
+  color: #252b36;
+  font-weight: 600;
+}
+
+.profile-shop-link {
+  color: #303479;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-shop-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .profile-banner,
+  .profile-content {
+    padding: 1.25rem;
+  }
+
+  .profile-banner {
+    flex-wrap: wrap;
+  }
+
+  .profile-logout {
+    margin-left: auto;
+  }
+}

@@ -54,3 +54,10 @@
     color: #007BFF;
     text-decoration: none;
   }
+
+  .login-page .login-error {
+    margin-bottom: 12px;
+    color: #b42318;
+    font-size: 14px;
+    text-align: left;
+  }

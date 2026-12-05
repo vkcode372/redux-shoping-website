@@ -3,6 +3,21 @@
     text-decoration: none;
     margin: 0 8px;
 }
+
+.nav-auth-button {
+  margin: 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+
+.nav-auth-button:hover,
+.nav-auth-button:focus-visible {
+  color: #e2e4e6;
+  text-decoration: underline;
+}
 .bg-primary-color{
   background-color:#303479;
 }
