@@ -15,7 +15,7 @@ const SearchComponent = () => {
          dispatch(clearSearch())
         dispatch(fetchSearchProduct(SerachKey))
 
-   },[SerachKey])
+   },[dispatch, SerachKey])
 
    const searchProduct=useSelector((state)=>state.search.search)
    const searchProductStatus=useSelector((state)=>state.search.searchStatus)

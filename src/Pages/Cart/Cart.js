@@ -3,14 +3,13 @@ import "./Cart.css"
 import { useSelector,useDispatch } from 'react-redux'
 import {decreseByValue, incrementByValue, removeItem} from  '../../Pages/Cart/CartSlice'
 import { Link } from 'react-router-dom'
-import CardMessage from '../../Component/CardMessage/CardMessage'
 export const Cart = () => {
   const dispatch=useDispatch();
   const cartProduct=useSelector((state)=>state.Cart.cart)
   const totalPrice=useSelector((state)=>state.Cart.totalPrice);
   const totalQuantity=useSelector((state)=>state.Cart.totalQuantity);
 
-    if(cartProduct.length==0){
+    if(cartProduct.length===0){
       return(
         <div className='cantainer'>
           <div className='no-cart'>

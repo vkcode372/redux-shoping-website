@@ -1,8 +1,6 @@
   import React from 'react'
   import SingleProduct from "../SingleProduct/SingleProduct";
   import Container from 'react-bootstrap/Container';
-  import Row from 'react-bootstrap/Row';
-  import Col from 'react-bootstrap/Col';
   export const ProductListItem = ({product,categories}) => {
     
     return (

@@ -11,14 +11,14 @@ const Prductpage = () => {
     
    const categoryName=params.catname
    const catProduct=useSelector((state)=>state.category.categoriesSingle);
-   const catProductStatus=useSelector((state)=>state.category. categoriesSingleStatus);
+   const catProductStatus=useSelector((state)=>state.category.categoriesSingleStatus);
    const categories=useSelector((state)=>state.category.categories);
    const category=categories.find((item)=>item.slug===categoryName);
   const dispatch= useDispatch()
    useEffect(()=>{
       dispatch(fetchSingleCategories(categoryName))
       dispatch(fetchCategroies())
-   },[categoryName])
+   },[categoryName, dispatch])
   return (
    <>
    {catProductStatus===STATUS.LOADING?<Loader></Loader>:<ProductListItem categories={category ? category.name : categoryName} product={catProduct}></ProductListItem>}

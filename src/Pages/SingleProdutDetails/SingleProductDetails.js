@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect } from 'react';
 import './SingleProductDetails.css';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -15,14 +15,18 @@ const SingleProductDetails = () => {
 
   useEffect(() => {
     dispatch(fetchSingleProduct(productId));
-  },[]);
-  useMemo(()=>{
-    if(showSuccessMessage){
-   setTimeout(() => {
-     dispatch(cartSeccessMsgoff());
-   }, 2000);
- }
-},[showSuccessMessage])
+  }, [dispatch, productId]);
+  useEffect(() => {
+    if (!showSuccessMessage) {
+      return;
+    }
+
+    const timeoutId = setTimeout(() => {
+      dispatch(cartSeccessMsgoff());
+    }, 2000);
+
+    return () => clearTimeout(timeoutId);
+  }, [dispatch, showSuccessMessage]);
 
   return (
     <section className="sp-100 ">

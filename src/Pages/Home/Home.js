@@ -14,7 +14,7 @@ const Home = () => {
   const dispatch=useDispatch();
   useEffect(()=>{
       dispatch(fetchProduct(100))
-  },[]);
+  },[dispatch]);
   const products=useSelector((state)=>state.product.products);
   const productStatus=useSelector((state)=>state.product.productStatus);
   const categories=useSelector((state)=>state.category.categories);

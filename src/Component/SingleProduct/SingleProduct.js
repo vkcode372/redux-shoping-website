@@ -10,7 +10,7 @@ const SingleProduct = ({product}) => {
                 <div className="bg-image hover-zoom ripple ripple-surface ripple-surface-light position-relative"
                   data-mdb-ripple-color="light">
                   <img style={{height:"237px",objectFit:"fill"}}src={`${product.thumbnail}`}
-                    className="w-100" />
+                    className="w-100" alt={product.title} />
                  
                     <div className="mask position-absolute bottom-0">
                       <div className="d-flex justify-content-start align-items-end h-100">

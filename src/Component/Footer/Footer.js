@@ -11,11 +11,11 @@ const Footer = () => {
       <div className="container p-4">
         <section className="mb-4">
 
-          <a className="btn btn-outline-light btn-floating m-1" target="_blank" href="https://www.linkedin.com/in/vishal-vishwakarma-74546720a" role="button">
+          <a className="btn btn-outline-light btn-floating m-1" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/vishal-vishwakarma-74546720a" role="button">
            <i className="fab fa-linkedin-in"></i>
       
           </a>
-          <a className="btn btn-outline-light btn-floating m-1" target="_blank" href="https://github.com/vkcode372" role="button">
+          <a className="btn btn-outline-light btn-floating m-1" target="_blank" rel="noreferrer" href="https://github.com/vkcode372" role="button">
            <i className="fab fa-github"></i>
       
           </a>

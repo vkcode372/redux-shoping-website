@@ -9,7 +9,7 @@ const Login = () => {
   const dispatch=useDispatch();
   const Username=useRef();
   const Userpassword=useRef();
-   const userData=useSelector((state)=>state.user. UserDetails);
+   const userData=useSelector((state)=>state.user.UserDetails);
     const submit=(e)=>{
        e.preventDefault();
        const email=Username.current.value.trim();
