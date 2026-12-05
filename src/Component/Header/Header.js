@@ -28,21 +28,15 @@ const Header = () => {
         <Navbar.Brand className='navlink'><Link to="/">FreshFinds</Link></Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" style={{gap:"10px"}}>
-        <NavDropdown title="Category"  className="me-auto category-css"id="basic-nav-dropdown ">
+        <NavDropdown title="Shop by category" className="me-auto category-dropdown" id="category-dropdown">
            {
             categories.map((category)=>
-              (
-               
-                  <Link key={category.slug} className="dropdown-item" to={`/products/${category.slug}`}>{category.name}</Link>
-              )
+              <NavDropdown.Item as={Link} key={category.slug} to={`/products/${category.slug}`}>
+                {category.name}
+              </NavDropdown.Item>
             )
            }
-             
-              <NavDropdown.Divider />
-              <NavDropdown.Item href="#action/3.4">
-                Separated link
-              </NavDropdown.Item>
-            </NavDropdown>
+        </NavDropdown>
 
           <Form className="d-flex" onSubmit={handelSubmit}>
             <Form.Control

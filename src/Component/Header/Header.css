@@ -6,10 +6,27 @@
 .bg-primary-color{
   background-color:#303479;
 }
-.category-css{
- background-color: #ec5156;
-  padding: 3px 10px;
-  border-radius: 13px;;
+.category-dropdown .dropdown-toggle {
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #ec5156;
+  color: #fff;
+  font-weight: 600;
+}
+
+.category-dropdown .dropdown-toggle:hover,
+.category-dropdown .dropdown-toggle:focus {
+  background: #d94349;
+  color: #fff;
+}
+
+.category-dropdown .dropdown-menu {
+  max-height: 65vh;
+  overflow-y: auto;
+  min-width: 13rem;
+  border: 0;
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.16);
 }
 .position1 {
     position: relative;

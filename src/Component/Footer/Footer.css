@@ -1,0 +1,42 @@
+.site-footer {
+  width: 100%;
+  background: #212529;
+  color: #fff;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-description {
+  color: #c7c9cb;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.footer-links a {
+  color: #e2e4e6;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  background: #17191b;
+  color: #c7c9cb;
+  font-size: 0.9rem;
+}
