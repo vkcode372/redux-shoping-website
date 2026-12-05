@@ -9,13 +9,14 @@ const Checkout = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.Cart.cart);
   const totalPrice = useSelector((state) => state.Cart.totalPrice);
+  const userData = useSelector((state) => state.user.UserDetails);
   const [orderConfirmation, setOrderConfirmation] = useState(null);
 
   const placeDemoOrder = (event) => {
     event.preventDefault();
     const form = event.currentTarget;
 
-    if (!form.reportValidity() || cart.length === 0) {
+    if (!userData?.id || !form.reportValidity() || cart.length === 0) {
       return;
     }
 
@@ -27,6 +28,22 @@ const Checkout = () => {
     });
     dispatch(clearCart());
   };
+
+  if (!userData?.id) {
+    return (
+      <section className="container checkout-page py-5 text-center">
+        <div className="checkout-confirmation mx-auto p-4 p-md-5">
+          <h1 className="h2 mb-3">Sign in to continue</h1>
+          <p className="text-secondary mb-4">
+            Please log in to continue to checkout. You can return here after signing in.
+          </p>
+          <Link className="btn btn-primary" to="/login" state={{ from: '/checkout' }}>
+            Log in to continue
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   if (orderConfirmation) {
     return (

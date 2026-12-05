@@ -1,12 +1,13 @@
 import React from 'react'
 import "./Login.css"
 import { useSelector,useDispatch } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { fetchUserDetails } from '../User/UserSlice'
 import { STATUS } from '../../CommonUtils/status'
 const Login = () => {
   const navigater=useNavigate();
+  const location=useLocation();
   const dispatch=useDispatch();
   const Username=useRef();
   const Userpassword=useRef();
@@ -26,9 +27,9 @@ const Login = () => {
 
     useEffect(()=>{
       if(userData?.id){
-        navigater("/user");
+        navigater(location.state?.from === '/checkout' ? '/checkout' : '/user', { replace: true });
       }
-    },[navigater, userData])
+    },[location.state, navigater, userData])
 
     if(userData?.id){
       return null;
@@ -39,7 +40,11 @@ const Login = () => {
 <div className="container login-page">
   <div className="card">
     <h2>Welcome back</h2>
-    <p className="text-muted">Sign in to view your FreshFinds profile.</p>
+    <p className="text-muted">
+      {location.state?.from === '/checkout'
+        ? 'Please log in to continue to checkout.'
+        : 'Sign in to view your FreshFinds profile.'}
+    </p>
     <form onSubmit={submit}>
       <label htmlFor="username">Username</label>
       <input ref={Username} type="text" id="username" placeholder="Enter your username" autoComplete="username" required></input>
