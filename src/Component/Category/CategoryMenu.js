@@ -1,7 +1,6 @@
 import React from 'react'
-import { useState} from 'react';
-import { useDispatch,useSelector} from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { useSelector} from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 const CategoryMenu = () => {
    const navigater=useNavigate();
     const categories=useSelector((state)=>state.category.categories)
@@ -24,8 +23,8 @@ const CategoryMenu = () => {
     <select id="category"  onChange={handleCategoryChange}>
       <option value="">-- Select a category --</option>
       {categories.map((category) => (
-          <option key={category} value={category}>
-            {category}
+          <option key={category.slug} value={category.slug}>
+            {category.name}
           </option>
         ))}
     </select>

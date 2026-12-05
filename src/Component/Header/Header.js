@@ -30,10 +30,10 @@ const Header = () => {
         <Navbar.Collapse id="basic-navbar-nav" style={{gap:"10px"}}>
         <NavDropdown title="Category"  className="me-auto category-css"id="basic-nav-dropdown ">
            {
-            categories.map((category,index)=>
+            categories.map((category)=>
               (
                
-                  <Link key={index} className="dropdown-item" to={`/products/${category}`}>{category}</Link>
+                  <Link key={category.slug} className="dropdown-item" to={`/products/${category.slug}`}>{category.name}</Link>
               )
             )
            }
